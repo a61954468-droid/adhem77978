@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدهم مهدي علي صلاح | مطور ويب</title>
+<style>
+:root{ --gold:#d4af37; --gold2:#f5d67b; --text:#fff; --muted:#a5b0c5; --wa:#25d366; --blue:#38bdf8; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:radial-gradient(circle at top,#1e2a4a,#0b0f1e 70%);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.card{background:linear-gradient(180deg,#1a2138,#111627);border:1px solid rgba(212,175,55,.4);border-radius:24px;padding:28px;width:100%;max-width:540px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.badge{background:rgba(212,175,55,.15);color:var(--gold2);border:1px solid var(--gold);padding:5px 14px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:12px}
+.avatar{width:115px;height:115px;border-radius:50%;overflow:hidden;margin:10px auto;border:4px solid #fff;box-shadow:0 0 25px rgba(212,175,55,.6);cursor:pointer}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:26px} h1 span{color:var(--gold2)}
+.title{color:var(--gold2);margin:6px 0 4px;font-size:15px}
+.uni{color:#a5b0c5;font-size:13px;margin-bottom:12px}
+.bio{color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:18px}
+.stats{display:flex;gap:10px;margin-bottom:18px}
+.stat{flex:1;background:#0f1426;border:1px solid #2a3355;border-radius:14px;padding:12px 5px}
+.stat b{font-size:20px;color:var(--gold2);display:block} .stat span{font-size:12px;color:var(--muted)}
+h3{font-size:16px;margin:16px 0 10px;color:var(--gold2);text-align:right}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:#232c4d;border:1px solid #3a466e;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer}
+.skill.active{background:var(--gold);color:#111;font-weight:bold;transform:scale(1.05)}
+.projects{display:flex;flex-direction:column;gap:10px;text-align:right}
+.project{background:#0f1426;border:1px solid #2a3355;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.project small{color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:15px;margin-top:10px;transition:.2s;border:none;cursor:pointer;width:100%}
+.btn-wa{background:var(--wa);color:#fff} .btn-call{background:#fff;color:#111} .btn-blue{background:transparent;border:1px solid var(--blue);color:var(--blue)} .btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#111}
+.msg{margin-top:14px;background:#0f1426;border:1px dashed var(--gold);padding:12px;border-radius:12px;font-size:13.5px;color:#e8e0b0;min-height:44px}
+.footer{margin-top:14px;font-size:12px;color:var(--muted)}
+.about-box{display:none;background:#0f1426;border:1px solid #2a3355;border-radius:14px;padding:0;text-align:right;font-size:14px;line-height:1.9;color:#d8dce8;margin-top:10px;overflow:hidden}
+.links{display:flex;gap:8px;margin-top:10px}
+.links a{flex:1;padding:10px 4px;border-radius:12px;background:#0f1426;border:1px solid #2a3355;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;text-align:center}
+.fun-box{background:linear-gradient(135deg,#2a1e00,#1a2138);border:1px solid var(--gold);border-radius:14px;padding:13px;margin-top:12px}
+/* سيرتي - جديد */
+.cv-head{background:linear-gradient(90deg,#d4af37,#f5d67b);color:#111;padding:16px;text-align:center}
+.cv-head h2{font-size:20px;margin:0} .cv-head p{font-size:13px;opacity:.8}
+.cv-body{padding:16px}
+.cv-row{display:flex;gap:10px;align-items:flex-start;background:#141a2e;border:1px solid #2a3355;border-radius:12px;padding:11px;margin-bottom:10px}
+.cv-row span{font-size:22px}
+.cv-row b{color:#f5d67b;display:block;font-size:14px} .cv-row small{color:#a5b0c5;font-size:12.5px;line-height:1.6}
+.timeline{border-right:3px solid var(--gold);padding-right:14px;margin:12px 0}
+.timeline div{margin-bottom:12px;position:relative}
+.timeline div::before{content:"";position:absolute;right:-21px;top:6px;width:11px;height:11px;background:var(--gold);border-radius:50%;border:2px solid #fff}
+.timeline b{color:#fff} .timeline small{color:#a5b0c5}
+.badge2{display:inline-block;background:var(--gold);color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">✨ متوفر للعمل والمشاريع ✨</div>
+  <div class="avatar" onclick="App.changePhoto()"><img id="myPhoto" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="أدهم"></div>
+  <h1>أدهم <span>مهدي علي صلاح</span></h1>
+  <div class="title">مطور ويب | طالب تقنية معلومات</div>
+  <div class="uni">🎓 جامعة المحويت - كلية شبام التطبيقية والإنسانية</div>
+  <p class="bio">أهلاً بك في عالمي، أنا أدهم. أحول الأفكار إلى مواقع تفاعلية سريعة وفخمة، بتصميم يلفت الأنظار وتجربة تخلي الزائر ما ينساها.</p>
+
+  <!-- 👤 من نحن + سيرتي -->
+  <button class="btn btn-gold" onclick="App.toggleAbout()">👤 من نحن - سيرتي الذاتية ↓</button>
+  <div class="about-box" id="aboutBox">
+    <div class="cv-head">
+      <h2>📋 السيرة الذاتية</h2>
+      <p>أدهم مهدي علي صلاح - مطور ويب</p>
+      <span class="badge2">⭐ تحت إشراف أكاديمي</span>
+    </div>
+    <div class="cv-body">
+      <div class="cv-row"><span>👨‍🎓</span><div><b>الاسم الكامل</b><small>أدهم مهدي علي صلاح<br>من اليمن - محافظة المحويت</small></div></div>
+      <div class="cv-row"><span>🎓</span><div><b>التعليم</b><small>طالب تقنية معلومات<br>جامعة المحويت<br>كلية شبام التطبيقية والإنسانية</small></div></div>
+      <div class="cv-row"><span>👨‍🏫</span><div><b>تحت إشراف</b><small>الدكتور / عبدالرقيب الشوافي<br>أستاذ ومشرف أكاديمي - جامعة المحويت<br>إشراف على مشاريع الويب والتطوير</small></div></div>
+
+      <h3 style="margin:10px 0 6px">🚀 رحلتي</h3>
+      <div class="timeline">
+        <div><b>البداية - حب التقنية</b><br><small>بدأت أتعلم كيف تشتغل المواقع، من فضول صارت شغف.</small></div>
+        <div><b>الدراسة في كلية شبام</b><br><small>تعلمت أساسيات تقنية المعلومات، برمجة، وتصميم.</small></div>
+        <div><b>أول موقع حقيقي</b><br><small>سويت بطاقة أعمال فاخرة، وبعدها مواقع شخصية ومتاجر.</small></div>
+        <div><b>الآن - مطور ويب</b><br><small>أبني مواقع فخمة، سريعة، وتشتغل في الجوال واللابتوب.</small></div>
+      </div>
+
+      <div class="cv-row"><span>🎯</span><div><b>هدفي</b><small>أخلي أي شخص في اليمن عنده موقع فخم بسعر مناسب، وأرفع اسم جامعتي وكليتي في كل مشروع أسويه.</small></div></div>
+      <div class="cv-row"><span>💎</span><div><b>قيمي</b><small>ثقة • التزام بالوقت • فخامة في التصميم • دعم بعد التسليم</small></div></div>
+      <p style="text-align:center;margin-top:10px"><span class="badge2">🇾🇪 صُنع بشغف في اليمن - المحويت </span></p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="projectsCount">0</b><span>مشروع</span></div>
+    <div class="stat"><b id="likesCount">0</b><span>إعجاب</span></div>
+    <div class="stat"><b id="viewsCount">0</b><span>مشاهدة</span></div>
+  </div>
+
+  <h3>💎 مهاراتي</h3>
+  <div class="skills" id="skillsBox"></div>
+  <h3>🚀 مشاريعي</h3>
+  <div class="projects" id="projectsBox"></div>
+  <div class="msg" id="msgBox">اضغط على مهارة أو مشروع عشان تشوف التفاصيل هنا 👇</div>
+
+  <h3>🔗 روابطي</h3>
+  <div class="links"><a href="https://www.facebook.com/100091940295293" target="_blank">📘 فيسبوك</a><a href="https://www.instagram.com/bwhrbslhslh" target="_blank">📸 انستقرام</a><a href="https://github.com/" target="_blank">💻 جيت هاب</a></div>
+  <div class="links"><a href="https://wa.me/967779781172" target="_blank">💬 واتساب</a><a href="https://www.tiktok.com/" target="_blank">🎵 تيك توك</a><a href="#" onclick="App.copyNum();return false">📋 انسخ رقمي</a></div>
+
+  <div class="fun-box">
+    <b style="color:#f5d67b">🎲 اسألني شي!</b>
+    <p>اضغط الزر، وبيطلع لك سؤال عشوائي عني</p>
+    <button class="btn btn-gold" onclick="App.randomQ()">🎲 سؤال عشوائي</button>
+    <div id="funResult" style="margin-top:8px;font-weight:bold"></div>
+  </div>
+
+  <a href="https://wa.me/967779781172?text=مرحباً%20أدهم،%20شفت%20موقعك%20وأعجبني%20وأشتي%20أتواصل%20معك" target="_blank" class="btn btn-wa">💬 واتساب مباشر - 779781172</a>
+  <a href="tel:+967779781172" class="btn btn-call">📞 اتصال مباشر - 779781172</a>
+  <button class="btn btn-blue" onclick="App.like()">❤️ أعجبني - اضغط هنا</button>
+  <button class="btn btn-gold" onclick="App.changeTheme()">🎨 تغيير المظهر الفخم</button>
+  <div class="footer">© 2026 أدهم مهدي علي صلاح | جامعة المحويت - كلية شبام 🇾🇪<br>تحت إشراف الدكتور عبدالرقيب الشوافي</div>
+</div>
+
+<script>
+const App={likes:128,
+skills:[{name:"HTML5",desc:"أبني هيكل الموقع بشكل نظيف ومرتب."},{name:"CSS3",desc:"تصاميم فخمة، ألوان ذهبية، حركات ناعمة."},{name:"JavaScript",desc:"تفاعل حقيقي، أزرار وعدادات تشتغل بدون تحميل."},{name:"واجهات UI",desc:"واجهة سهلة وواضحة من أول نظرة."},{name:"IT Solutions",desc:"حلول تقنية وربط واتساب ومواقع."}],
+projects:[{title:"بطاقة أعمال فاخرة",tag:"VIP",desc:"بطاقة مثل هذي، واتساب واتصال مباشر."},{title:"موقع تعريفي شخصي",tag:"جديد",desc:"موقع يعرض مهاراتك بشكل فخم."},{title:"متجر إلكتروني بسيط",tag:"قريباً",desc:"عرض منتجات وطلب عبر الواتساب."}],
+questions:["لو كان عندك موقع، وش أول شي تشتيه فيه؟ 🤔","تحب اللون الذهبي ولا الأسود؟ 🖤💛","وش مشروعك القادم؟ خليني أساعدك 🚀","تشتي بطاقة مثل هذي باسمك؟ راسلني 💬"],
+photos:["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"],pi:0,
+init(){const s=document.getElementById('skillsBox');this.skills.forEach(x=>{let e=document.createElement('div');e.className='skill';e.textContent=x.name;e.onclick=()=>{document.querySelectorAll('.skill').forEach(y=>y.classList.remove('active'));e.classList.add('active');this.show(`💎 ${x.name}: ${x.desc}`)};s.appendChild(e)});const p=document.getElementById('projectsBox');this.projects.forEach(x=>{let e=document.createElement('div');e.className='project';e.innerHTML=`<div><b>${x.title}</b><br><small>${x.desc.slice(0,40)}...</small></div><span>⭐ ${x.tag}</span>`;e.onclick=()=>this.show(`🚀 ${x.title} - ${x.desc}`);p.appendChild(e)});this.animate('projectsCount',12);this.animate('likesCount',this.likes);this.animate('viewsCount',1250)},
+show(t){document.getElementById('msgBox').textContent=t},
+like(){this.likes++;document.getElementById('likesCount').textContent=this.likes;this.show(`❤️ شكراً لك! الآن ${this.likes} إعجاب.`)},
+changeTheme(){document.body.style.filter=document.body.style.filter?'':'hue-rotate(40deg)';this.show('🎨 غيرت اللون! اضغط مرة ثانية يرجع الذهبي.')},
+toggleAbout(){let b=document.getElementById('aboutBox');b.style.display=b.style.display=='block'?'none':'block'},
+copyNum(){navigator.clipboard.writeText('779781172');this.show('📋 تم نسخ رقمي 779781172')},
+randomQ(){let q=this.questions[Math.floor(Math.random()*this.questions.length)];document.getElementById('funResult').textContent=q},
+changePhoto(){this.pi=(this.pi+1)%this.photos.length;document.getElementById('myPhoto').src=this.photos[this.pi]},
+animate(id,t){let c=0;const el=document.getElementById(id);const timer=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){c=t;clearInterval(timer)}el.textContent=c},30)}};
+App.init();
+</script>
+</body>
+</html>
